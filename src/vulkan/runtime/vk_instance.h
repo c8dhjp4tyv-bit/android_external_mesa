@@ -237,6 +237,11 @@ vk_enumerate_instance_extension_properties(
     uint32_t *pPropertyCount,
     VkExtensionProperties *pProperties);
 
+#ifdef ANDROID_STRICT
+/** Whether to hide extensions that the Android CTS doesn't know or forbids. */
+bool vk_android_filter_extensions(void);
+#endif
+
 /** Implementation of vkGetInstanceProcAddr() */
 PFN_vkVoidFunction
 vk_instance_get_proc_addr(const struct vk_instance *instance,

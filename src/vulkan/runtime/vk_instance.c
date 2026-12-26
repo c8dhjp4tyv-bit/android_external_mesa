@@ -45,6 +45,14 @@
 #define VERSION_IS_1_0(version) \
    (VK_API_VERSION_MAJOR(version) == 1 && VK_API_VERSION_MINOR(version) == 0)
 
+#ifdef ANDROID_STRICT
+bool
+vk_android_filter_extensions(void)
+{
+   return debug_get_bool_option("MESA_VK_ANDROID_STRICT", true);
+}
+#endif
+
 static const struct debug_control trace_options[] = {
    {"rmv", VK_TRACE_MODE_RMV},
    {NULL, 0},
@@ -168,7 +176,8 @@ vk_instance_init(struct vk_instance *instance,
                           pCreateInfo->ppEnabledExtensionNames[i]);
 
 #ifdef ANDROID_STRICT
-      if (!vk_android_allowed_instance_extensions.extensions[idx])
+      if (vk_android_filter_extensions() &&
+          !vk_android_allowed_instance_extensions.extensions[idx])
          return vk_errorf(instance, VK_ERROR_EXTENSION_NOT_PRESENT,
                           "%s not supported",
                           pCreateInfo->ppEnabledExtensionNames[i]);
@@ -282,7 +291,8 @@ vk_enumerate_instance_extension_properties(
          continue;
 
 #ifdef ANDROID_STRICT
-      if (!vk_android_allowed_instance_extensions.extensions[i])
+      if (vk_android_filter_extensions() &&
+          !vk_android_allowed_instance_extensions.extensions[i])
          continue;
 #endif
 

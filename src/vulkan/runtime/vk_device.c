@@ -198,7 +198,8 @@ vk_device_init(struct vk_device *device,
                           pCreateInfo->ppEnabledExtensionNames[i]);
 
 #ifdef ANDROID_STRICT
-      if (!vk_android_allowed_device_extensions.extensions[idx])
+      if (vk_android_filter_extensions() &&
+          !vk_android_allowed_device_extensions.extensions[idx])
          return vk_errorf(physical_device, VK_ERROR_EXTENSION_NOT_PRESENT,
                           "%s not supported",
                           pCreateInfo->ppEnabledExtensionNames[i]);

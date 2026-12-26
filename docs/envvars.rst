@@ -375,6 +375,12 @@ Core Mesa environment variables
    them to use a submit thread from the beginning, regardless of whether or
    not they ever see a wait-before-signal condition.
 
+.. envvar:: MESA_VK_ANDROID_STRICT
+
+   if set to ``false``, a driver built with ``-Dandroid-strict=true`` also
+   exposes the extensions that the Android CTS doesn't know or forbids. This
+   is meant for system services, such as video codecs that use Vulkan Video.
+
 .. envvar:: MESA_VK_DEVICE_SELECT_DEBUG
 
    print debug info about device selection decision-making

@@ -94,7 +94,8 @@ vk_common_EnumerateDeviceExtensionProperties(VkPhysicalDevice physicalDevice,
          continue;
 
 #ifdef ANDROID_STRICT
-      if (!vk_android_allowed_device_extensions.extensions[i])
+      if (vk_android_filter_extensions() &&
+          !vk_android_allowed_device_extensions.extensions[i])
          continue;
 #endif
 
