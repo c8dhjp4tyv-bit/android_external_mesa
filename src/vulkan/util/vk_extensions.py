@@ -412,6 +412,8 @@ ALLOWED_ANDROID_VERSION = {
     "VK_GOOGLE_hlsl_functionality1": 30,
     # on android13-tests-release
     "VK_GOOGLE_surfaceless_query": 33,
+    # on android14-tests-release
+    "VK_GOOGLE_user_type": 34,
     # on android15-tests-release
     "VK_ANDROID_external_format_resolve": 35,
 
