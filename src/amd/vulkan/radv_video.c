@@ -1398,7 +1398,7 @@ get_h265_param(struct radv_video_session *vid, struct vk_video_session_parameter
    for (unsigned i = 0; i < H265_MAX_NUM_REF_PICS; i++)
       hevc->ref_pic_id_list[i] = 0x7f;
 
-   uint8_t idxs[16];
+   uint8_t idxs[RADV_VIDEO_H265_MAX_DPB_SLOTS];
    memset(idxs, 0xff, sizeof(idxs));
 
    for (unsigned i = 0; i < frame_info->referenceSlotCount; i++) {
