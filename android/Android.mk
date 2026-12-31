@@ -71,6 +71,11 @@ LOCAL_HEADER_LIBRARIES := libnativebase_headers hwvulkan_headers
 MESON_GEN_PKGCONFIGS := log cutils expat hardware libdrm:$(LIBDRM_VERSION) nativewindow sync zlib:1.2.11 libelf
 LOCAL_CFLAGS += $(BOARD_MESA3D_CFLAGS)
 
+# clang r596125 gives some narrowed loads a wrong offset (llvm/llvm-project#166744),
+# and the schedulers then move them past stores to the same address. On 32-bit x86
+# this breaks the SDWA and DPP instructions of ACO, which can hang the GPU.
+LOCAL_CFLAGS_x86 += -mllvm=-enable-misched=false -mllvm=-disable-post-ra
+
 ifneq ($(filter i915 r300,$(BOARD_MESA3D_GALLIUM_DRIVERS)),)
 MESON_GEN_LLVM_STUB := true
 endif
